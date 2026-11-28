@@ -1,0 +1,58 @@
+import Image from "next/image";
+import { Heart, Eye, Star } from "lucide-react";
+
+export default function ProductCard({ product }) {
+  const { name, image, price, oldPrice, discount, rating, reviews } = product;
+
+  return (
+    <div className="group min-w-[240px] flex-1">
+      <div className="relative flex h-[250px] items-center justify-center overflow-hidden rounded bg-soft">
+        {discount && (
+          <span className="absolute left-3 top-3 rounded bg-brand px-3 py-1 text-xs text-white">
+            -{discount}%
+          </span>
+        )}
+        <div className="absolute right-3 top-3 flex flex-col gap-2">
+          <button className="rounded-full bg-white p-1.5" aria-label="Wishlist">
+            <Heart size={18} />
+          </button>
+          <button className="rounded-full bg-white p-1.5" aria-label="Quick view">
+            <Eye size={18} />
+          </button>
+        </div>
+        <Image
+          src={image}
+          alt={name}
+          width={170}
+          height={150}
+          className="object-contain"
+        />
+        <button className="absolute bottom-0 w-full bg-black py-2 text-white opacity-0 transition group-hover:opacity-100">
+          Add To Cart
+        </button>
+      </div>
+
+      <h3 className="mt-4 font-medium">{name}</h3>
+      <p className="mt-2 flex gap-3 font-medium">
+        <span className="text-brand">${price}</span>
+        {oldPrice && (
+          <span className="text-black/50 line-through">${oldPrice}</span>
+        )}
+      </p>
+      <div className="mt-2 flex items-center gap-1">
+        {[...Array(5)].map((_, i) => (
+          <Star
+            key={i}
+            size={18}
+            className={
+              i < rating ? "fill-yellow-400 text-yellow-400" : "text-black/30"
+            }
+          />
+        ))}
+        <span className="ml-2 text-sm font-semibold text-black/50">
+          ({reviews})
+        </span>
+      </div>
+    </div>
+  );
+}
