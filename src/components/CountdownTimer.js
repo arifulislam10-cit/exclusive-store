@@ -35,7 +35,7 @@ export default function CountdownTimer({ days = 3 }) {
         <div key={item.label} className="flex items-end gap-4">
           <div>
             <p className="text-xs font-medium">{item.label}</p>
-            <p className="text-3xl font-bold">
+            <p className="text-3xl font-bold text-inherit">
               {time ? String(item.value).padStart(2, "0") : "--"}
             </p>
           </div>

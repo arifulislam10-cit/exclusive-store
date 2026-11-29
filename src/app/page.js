@@ -2,6 +2,12 @@ import FlashSales from "@/components/FlashSales";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronRight, ArrowRight } from "lucide-react";
+import Categories from "@/components/Categories";
+import BestSelling from "@/components/BestSelling";
+import MusicBanner from "@/components/MusicBanner";
+import ExploreProducts from "@/components/ExploreProducts";
+import NewArrival from "@/components/NewArrival";
+import Services from "@/components/Services";
 
 const categories = [
   { name: "Woman's Fashion", arrow: true },
@@ -65,6 +71,12 @@ export default function Home() {
         
       </section>
       <FlashSales />
+      <Categories />
+      <BestSelling />
+      <MusicBanner />
+      <ExploreProducts />
+      <NewArrival />
+       <Services />
     </div>
   );
 }

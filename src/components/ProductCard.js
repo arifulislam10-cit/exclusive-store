@@ -2,7 +2,8 @@ import Image from "next/image";
 import { Heart, Eye, Star } from "lucide-react";
 
 export default function ProductCard({ product }) {
-  const { name, image, price, oldPrice, discount, rating, reviews } = product;
+  const { name, image, price, oldPrice, discount, rating, reviews, isNew } =
+    product;
 
   return (
     <div className="group min-w-[240px] flex-1">
@@ -10,6 +11,11 @@ export default function ProductCard({ product }) {
         {discount && (
           <span className="absolute left-3 top-3 rounded bg-brand px-3 py-1 text-xs text-white">
             -{discount}%
+          </span>
+        )}
+        {isNew && (
+          <span className="absolute left-3 top-3 rounded bg-green-500 px-3 py-1 text-xs text-white">
+            NEW
           </span>
         )}
         <div className="absolute right-3 top-3 flex flex-col gap-2">
