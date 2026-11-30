@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import CountdownTimer from "./CountdownTimer";
 import ProductCard from "./ProductCard";
@@ -34,14 +35,19 @@ export default function FlashSales() {
 
       <div className="flex gap-6 overflow-x-auto pb-4">
         {products.map((p) => (
-          <ProductCard key={p.id} product={p} />
+          <Link key={p.id} href={`/products/${p.id}`} className="flex flex-1">
+            <ProductCard product={p} />
+          </Link>
         ))}
       </div>
 
       <div className="mt-10 flex justify-center">
-        <button className="rounded bg-brand px-10 py-4 font-medium text-white">
+        <Link
+          href="/products"
+          className="rounded bg-brand px-10 py-4 font-medium text-white"
+        >
           View All Products
-        </button>
+        </Link>
       </div>
     </section>
   );
