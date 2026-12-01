@@ -1,9 +1,24 @@
+"use client";
+
 import Image from "next/image";
 import { Heart, Eye, Star } from "lucide-react";
+import { useCart } from "@/context/CartContext";
 
 export default function ProductCard({ product }) {
   const { name, image, price, oldPrice, discount, rating, reviews, isNew } =
     product;
+  const { addToCart } = useCart();
+
+  const handleAdd = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    addToCart(product);
+  };
+
+  const stop = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+  };
 
   return (
     <div className="group min-w-[240px] flex-1">
@@ -19,21 +34,24 @@ export default function ProductCard({ product }) {
           </span>
         )}
         <div className="absolute right-3 top-3 flex flex-col gap-2">
-          <button className="rounded-full bg-white p-1.5" aria-label="Wishlist">
+          <button onClick={stop} className="rounded-full bg-white p-1.5" aria-label="Wishlist">
             <Heart size={18} />
           </button>
-          <button className="rounded-full bg-white p-1.5" aria-label="Quick view">
+          <button onClick={stop} className="rounded-full bg-white p-1.5" aria-label="Quick view">
             <Eye size={18} />
           </button>
         </div>
         <Image
           src={image}
           alt={name}
-          width={170}
-          height={150}
+          width={190}
+          height={180}
           className="object-contain"
         />
-        <button className="absolute bottom-0 w-full bg-black py-2 text-white opacity-0 transition group-hover:opacity-100">
+        <button
+          onClick={handleAdd}
+          className="absolute bottom-0 w-full bg-black py-2 text-white opacity-0 transition group-hover:opacity-100"
+        >
           Add To Cart
         </button>
       </div>
