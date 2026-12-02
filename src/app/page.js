@@ -1,7 +1,7 @@
-import FlashSales from "@/components/FlashSales";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronRight, ArrowRight } from "lucide-react";
+import FlashSales from "@/components/FlashSales";
 import Categories from "@/components/Categories";
 import BestSelling from "@/components/BestSelling";
 import MusicBanner from "@/components/MusicBanner";
@@ -21,12 +21,13 @@ const categories = [
   { name: "Health & Beauty" },
 ];
 
+const heroClass =
+  "mt-10 flex min-h-[344px] flex-1 flex-col items-center justify-between overflow-hidden bg-black px-6 py-8 text-white md:flex-row md:px-16 md:py-0";
+
 export default function Home() {
   return (
     <div className="mx-auto max-w-[1170px] px-4">
       <section className="flex flex-col gap-6 md:flex-row">
-        
-        {/* Sidebar */}
         <aside className="border-black/30 pt-10 md:w-[217px] md:border-r md:pr-4">
           <ul className="space-y-4">
             {categories.map((c) => (
@@ -43,8 +44,7 @@ export default function Home() {
           </ul>
         </aside>
 
-        {/* Hero banner */}
-        <div className="mt-10 flex min-h-[344px] flex-1 items-center justify-between overflow-hidden bg-black px-6 text-white md:px-16">
+        <div className={heroClass}>
           <div>
             <div className="mb-5 flex items-center gap-4 text-sm">
               <Image src="/images/apple.svg" alt="Apple" width={40} height={49} />
@@ -65,18 +65,18 @@ export default function Home() {
             alt="iPhone 14"
             width={400}
             height={300}
-            className="hidden object-contain md:block"
+            className="mt-6 h-auto w-full max-w-[300px] object-contain md:mt-0 md:max-w-[400px]"
           />
         </div>
-        
       </section>
+
       <FlashSales />
       <Categories />
       <BestSelling />
       <MusicBanner />
       <ExploreProducts />
       <NewArrival />
-       <Services />
+      <Services />
     </div>
   );
 }
