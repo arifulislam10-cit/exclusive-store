@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import CountdownTimer from "./CountdownTimer";
 import ProductCard from "./ProductCard";
+import Scroller from "./Scroller";
 
 const products = [
   { id: 1, name: "HAVIT HV-G92 Gamepad", image: "/images/gamepad.png", price: 120, oldPrice: 160, discount: 40, rating: 5, reviews: 88 },
@@ -18,28 +18,22 @@ export default function FlashSales() {
         <span className="font-semibold text-brand">Today&apos;s</span>
       </div>
 
-      <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-        <div className="flex flex-wrap items-end gap-10 md:gap-20">
-          <h2 className="text-4xl font-semibold">Flash Sales</h2>
-          <CountdownTimer days={3} />
+      <Scroller
+        header={
+          <div className="mb-10 flex flex-wrap items-end gap-10 md:gap-20">
+            <h2 className="text-4xl font-semibold">Flash Sales</h2>
+            <CountdownTimer days={3} />
+          </div>
+        }
+      >
+        <div className="flex gap-6">
+          {products.map((p) => (
+            <div key={p.id} className="flex min-w-[260px] flex-1">
+              <ProductCard product={p} />
+            </div>
+          ))}
         </div>
-        <div className="flex gap-2">
-          <button className="rounded-full bg-soft p-3" aria-label="Previous">
-            <ArrowLeft size={20} />
-          </button>
-          <button className="rounded-full bg-soft p-3" aria-label="Next">
-            <ArrowRight size={20} />
-          </button>
-        </div>
-      </div>
-
-      <div className="flex gap-6 overflow-x-auto pb-4">
-        {products.map((p) => (
-          <Link key={p.id} href={`/products/${p.id}`} className="flex flex-1">
-            <ProductCard product={p} />
-          </Link>
-        ))}
-      </div>
+      </Scroller>
 
       <div className="mt-10 flex justify-center">
         <Link

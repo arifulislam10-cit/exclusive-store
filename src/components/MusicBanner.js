@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import CircleTimer from "./CircleTimer";
 
 export default function MusicBanner() {
@@ -12,9 +13,12 @@ export default function MusicBanner() {
         <div className="mb-8">
           <CircleTimer days={5} />
         </div>
-        <button className="rounded bg-green-500 px-12 py-4 font-medium text-white">
+        <Link
+          href="/products?q=headphone"
+          className="inline-block rounded bg-green-500 px-12 py-4 font-medium text-white"
+        >
           Buy Now!
-        </button>
+        </Link>
       </div>
 
       <div className="flex w-full items-center justify-center md:absolute md:inset-y-0 md:right-6 md:w-[45%]">

@@ -19,9 +19,9 @@ export default function ExploreProducts() {
       <SectionTitle label="Our Products" title="Explore Our Products" />
       <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
         {products.map((p, index) => (
-          <Link key={index} href={`/products/${p.id}`}>
+          <div key={index}>
             <ProductCard product={p} />
-          </Link>
+          </div>
         ))}
       </div>
       <div className="mt-12 flex justify-center">
