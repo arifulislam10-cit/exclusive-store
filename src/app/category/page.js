@@ -5,6 +5,7 @@ import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import { products } from "@/data/products";
 
+
 const categories = ["All", ...new Set(products.map((p) => p.category))];
 
 export default function CategoryPage() {

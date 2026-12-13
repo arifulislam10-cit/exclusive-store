@@ -3,7 +3,18 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Search, Heart, ShoppingCart, Menu, X } from "lucide-react";
+import {
+  Search,
+  Heart,
+  ShoppingCart,
+  Menu,
+  X,
+  User,
+  ShoppingBag,
+  XCircle,
+  Star,
+  LogOut,
+} from "lucide-react";
 import { useCart } from "@/context/CartContext";
 
 const links = [
@@ -13,10 +24,19 @@ const links = [
   { href: "/signup", label: "Sign Up" },
 ];
 
+const accountMenu = [
+  { href: "/account", label: "Manage My Account", icon: User },
+  { href: "/cart", label: "My Order", icon: ShoppingBag },
+  { href: "/account", label: "My Cancellations", icon: XCircle },
+  { href: "/account", label: "My Reviews", icon: Star },
+  { href: "/login", label: "Logout", icon: LogOut },
+];
+
 export default function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [userOpen, setUserOpen] = useState(false);
   const [query, setQuery] = useState("");
   const { count, wishlist } = useCart();
 
@@ -81,6 +101,33 @@ export default function Header() {
             )}
           </Link>
 
+          <div className="relative">
+            <button
+              onClick={() => setUserOpen(!userOpen)}
+              aria-label="Account"
+              className={`rounded-full p-1 ${
+                userOpen ? "bg-brand text-white" : ""
+              }`}
+            >
+              <User size={24} />
+            </button>
+            {userOpen && (
+              <div className="absolute right-0 top-full z-50 mt-3 w-56 rounded bg-black/70 py-3 text-white backdrop-blur">
+                {accountMenu.map((m) => (
+                  <Link
+                    key={m.label}
+                    href={m.href}
+                    onClick={() => setUserOpen(false)}
+                    className="flex items-center gap-4 px-5 py-2 text-sm hover:bg-white/10"
+                  >
+                    <m.icon size={20} />
+                    {m.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+
           <button
             className="md:hidden"
             aria-label="Menu"
@@ -93,7 +140,10 @@ export default function Header() {
 
       {open && (
         <nav className="absolute left-0 right-0 top-full z-50 flex flex-col gap-4 border-t border-black/10 bg-white px-4 py-5 shadow-md md:hidden">
-          <form onSubmit={onSearch} className="flex items-center rounded bg-soft px-4 py-2">
+          <form
+            onSubmit={onSearch}
+            className="flex items-center rounded bg-soft px-4 py-2"
+          >
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}

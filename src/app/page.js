@@ -10,8 +10,8 @@ import NewArrival from "@/components/NewArrival";
 import Services from "@/components/Services";
 
 const categories = [
-  { name: "Woman's Fashion", arrow: true },
-  { name: "Men's Fashion", arrow: true },
+  { name: "Woman's Fashion", sub: ["Dresses", "Tops", "Shoes", "Bags"] },
+  { name: "Men's Fashion", sub: ["Shirts", "Jackets", "Shoes", "Watches"] },
   { name: "Electronics" },
   { name: "Home & Lifestyle" },
   { name: "Medicine" },
@@ -31,14 +31,28 @@ export default function Home() {
         <aside className="border-black/30 pt-10 md:w-[217px] md:border-r md:pr-4">
           <ul className="space-y-4">
             {categories.map((c) => (
-              <li key={c.name}>
+              <li key={c.name} className="group relative">
                 <Link
-                  href="/category"
+                  href={`/products?q=${encodeURIComponent(c.name.split(" ")[0])}`}
                   className="flex items-center justify-between"
                 >
                   {c.name}
-                  {c.arrow && <ChevronRight size={18} />}
+                  {c.sub && <ChevronRight size={18} />}
                 </Link>
+                {c.sub && (
+                  <ul className="absolute left-full top-0 z-30 ml-4 hidden w-44 space-y-2 rounded bg-white p-4 shadow-lg group-hover:block">
+                    {c.sub.map((s) => (
+                      <li key={s}>
+                        <Link
+                          href={`/products?q=${encodeURIComponent(s)}`}
+                          className="block hover:text-brand"
+                        >
+                          {s}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
